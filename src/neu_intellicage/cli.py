@@ -22,11 +22,18 @@ def parser() -> argparse.ArgumentParser:
     report = sub.add_parser("experiment-report"); report.add_argument("config"); report.add_argument("--output", required=True)
     look = sub.add_parser("peek", help="daily one-look check on whether the animals are learning")
     look.add_argument("session"); look.add_argument("--output")
+    des = sub.add_parser("describe-design", help="print what an IntelliCage Designer .experiment file does")
+    des.add_argument("experiment", nargs="+")
     return p
 
 
 def main() -> None:
     args = parser().parse_args()
+    if args.command == "describe-design":
+        from .design import card
+        for path in args.experiment:
+            print(card(path)); print()
+        return
     if args.command == "peek":
         session = load_session(args.session)
         output = Path(args.output) if args.output else None
